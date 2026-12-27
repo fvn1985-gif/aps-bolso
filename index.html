@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D4F4B" />
+  <meta name="description" content="APS Bolso: evolução SOAP rápida, códigos CIAP-2, CID-10 e SIGTAP, calculadoras e checklist APS no celular. Processamento local — dado clínico não sai do aparelho." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>APS Bolso — SOAP, Códigos e Indicadores</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header fixo compacto -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="Logo APS Bolso" class="brand-mark" width="36" height="36" />
+        <div class="brand-text">
+          <span class="brand-title">APS Bolso</span>
+          <span class="brand-meta"><span class="lgpd-dot" aria-hidden="true"></span> Processamento local • Offline</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="free-pill">Gratuito</span>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- VIEW 1: SOAP & Checklist -->
+      <section id="view-soap" class="view active" aria-label="Gerador de evolução SOAP">
+        <div class="view-heading">
+          <h1>Evolução SOAP rápida</h1>
+          <p>Sem nome ou CPF. Monte, confira o indicador e copie para o PEC e-SUS.</p>
+        </div>
+
+        <div class="care-carousel" id="care-carousel" role="tablist" aria-label="Linhas de cuidado"></div>
+
+        <!-- Checklist do Indicador -->
+        <article class="card checklist-card" id="checklist-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Checklist do Indicador</h2>
+              <p class="card-sub" id="checklist-status-text">Marque apenas o que foi realmente feito/conferido nesta consulta</p>
+            </div>
+            <span class="checklist-score" id="checklist-score">0/5</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="checklist-progress"></div>
+          </div>
+          <div class="checklist-list" id="checklist-list"></div>
+        </article>
+
+        <!-- Dados clínicos sem identificação -->
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Registro rápido</h2>
+            <span class="card-sub">Não insira nome/CPF</span>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Perfil / Subtipo (define o código único)</span>
+            <div class="chips-wrap" id="profile-selector" role="radiogroup" aria-label="Perfil ou subtipo clínico"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="soap-complaint">S — Queixa / Motivo</label>
+            <textarea id="soap-complaint" class="textarea" rows="2" placeholder="Descreva o motivo da consulta..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">O — Sinais vitais e medidas</span>
+            <div class="vitals-grid" id="vitals-grid"></div>
+            <div class="clinical-alerts hidden" id="clinical-alerts" role="alert" aria-live="polite"></div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Achados e condutas rápidas</span>
+            <div class="chips-wrap" id="quick-findings"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="soap-notes">Observação / Plano adicional (opcional)</label>
+            <textarea id="soap-notes" class="textarea" rows="2" placeholder="Ex.: retorno em 30 dias, exames solicitados..."></textarea>
+          </div>
+        </article>
+
+        <!-- Códigos recomendados -->
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Códigos recomendados</h2>
+            <span class="card-sub">Toque para copiar</span>
+          </div>
+          <div class="rec-codes-wrap" id="recommended-codes"></div>
+        </article>
+
+        <div>
+          <button type="button" class="btn-primary" id="generate-soap-btn">
+            <span>Gerar &amp; Copiar Evolução SOAP</span>
+          </button>
+          <p class="lgpd-note">Processamento local: nenhum dado clínico sai do aparelho.</p>
+        </div>
+
+        <!-- Resultado SOAP -->
+        <article class="card soap-output-card hidden" id="soap-output-card">
+          <div class="card-header">
+            <h2 class="card-title">Texto pronto para o PEC</h2>
+            <span class="card-sub">Editável antes de copiar</span>
+          </div>
+          <textarea id="soap-output" class="textarea soap-textarea" aria-label="Texto SOAP gerado"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="copy-soap-btn" style="min-height:44px;font-size:14px;">Copiar novamente</button>
+            <button type="button" class="btn-secondary" id="clear-soap-btn">Limpar</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 2: Busca de Códigos -->
+      <section id="view-codigos" class="view" aria-label="Busca de códigos CIAP-2, CID-10 e SIGTAP">
+        <div class="view-heading">
+          <h1>Códigos e-SUS</h1>
+          <p>Busca instantânea offline de CIAP-2, CID-10 e SIGTAP com dica de lançamento.</p>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+          </span>
+          <input id="code-search" type="search" class="input" placeholder="Ex.: gestante, K86, preventivo, sífilis..." autocomplete="off" />
+          <button type="button" class="clear-search-btn" id="clear-search-btn" aria-label="Limpar busca">×</button>
+        </div>
+
+        <div class="filter-pills" id="code-filters" role="tablist" aria-label="Filtrar por sistema">
+          <button type="button" class="filter-pill active" data-filter="TODOS">Todos</button>
+          <button type="button" class="filter-pill" data-filter="CIAP-2">CIAP-2</button>
+          <button type="button" class="filter-pill" data-filter="CID-10">CID-10</button>
+          <button type="button" class="filter-pill" data-filter="SIGTAP">SIGTAP</button>
+          <button type="button" class="filter-pill" data-filter="FAV">★ Favoritos</button>
+        </div>
+
+        <div class="codes-meta">
+          <span id="codes-count">0 códigos</span>
+          <span id="fav-limit-hint">0 favoritos</span>
+        </div>
+
+        <div class="codes-list" id="codes-list"></div>
+      </section>
+
+      <!-- VIEW 3: Calculadoras Clínicas -->
+      <section id="view-calc" class="view" aria-label="Calculadoras clínicas de bolso">
+        <div class="view-heading">
+          <h1>Calculadoras de UBS</h1>
+          <p>Resultados rápidos e cópia em 1 toque para colar no prontuário.</p>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Selecionar calculadora">
+          <button type="button" class="seg-btn active" data-calc="gestacao">Gestação</button>
+          <button type="button" class="seg-btn" data-calc="imc">IMC</button>
+          <button type="button" class="seg-btn" data-calc="puericultura">Puericultura</button>
+        </div>
+
+        <!-- Gestação -->
+        <article class="card calc-panel active" id="calc-gestacao">
+          <div>
+            <h2 class="card-title">DUM → IG &amp; DPP</h2>
+            <p class="card-sub">Regra de Naegele (DPP = DUM + 280 dias)</p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="dum-input">Data da Última Menstruação (DUM)</label>
+            <input type="date" id="dum-input" class="input" />
+          </div>
+          <button type="button" class="btn-primary" id="calc-dum-btn">Calcular IG e DPP</button>
+
+          <div class="result-box hidden" id="dum-result">
+            <div class="result-hero">
+              <span class="result-value" id="dum-ig-value">—</span>
+              <span class="result-tag" id="dum-trimester">—</span>
+            </div>
+            <div class="result-grid">
+              <div class="result-metric">
+                <small>DPP estimada</small>
+                <strong id="dum-dpp-value">—</strong>
+              </div>
+              <div class="result-metric">
+                <small>Dias restantes</small>
+                <strong id="dum-remaining-value">—</strong>
+              </div>
+            </div>
+            <p class="result-note" id="dum-conduct"></p>
+            <button type="button" class="btn-secondary" id="copy-dum-btn">Copiar resumo para evolução</button>
+          </div>
+        </article>
+
+        <!-- IMC -->
+        <article class="card calc-panel" id="calc-imc">
+          <div>
+            <h2 class="card-title">IMC (Adulto &amp; Idoso)</h2>
+            <p class="card-sub">OMS (adulto) e Lipschitz/MS (idoso ≥ 60 anos)</p>
+          </div>
+          <div class="vitals-grid">
+            <div class="field-group" style="margin-bottom:0">
+              <label class="field-label" for="imc-peso">Peso (kg)</label>
+              <input type="number" id="imc-peso" class="input" step="0.1" min="1" max="350" placeholder="72.5" inputmode="decimal" />
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <label class="field-label" for="imc-altura">Altura (cm)</label>
+              <input type="number" id="imc-altura" class="input" step="1" min="40" max="250" placeholder="168" inputmode="numeric" />
+            </div>
+          </div>
+          <label class="toggle-row" for="imc-idoso">
+            <span>Idoso (60 anos ou mais)</span>
+            <span class="switch">
+              <input type="checkbox" id="imc-idoso" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <button type="button" class="btn-primary" id="calc-imc-btn">Calcular IMC</button>
+
+          <div class="result-box hidden" id="imc-result">
+            <div class="result-hero">
+              <span class="result-value" id="imc-value">—</span>
+              <span class="result-tag" id="imc-class">—</span>
+            </div>
+            <p class="result-note" id="imc-note"></p>
+            <button type="button" class="btn-secondary" id="copy-imc-btn">Copiar resumo para evolução</button>
+          </div>
+        </article>
+
+        <!-- Puericultura -->
+        <article class="card calc-panel" id="calc-puericultura">
+          <div>
+            <h2 class="card-title">Puericultura (0 a 24 meses)</h2>
+            <p class="card-sub">Checa a janela crítica da 1ª consulta (&lt; 30 dias)</p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pue-dob-input">Data de nascimento da criança</label>
+            <input type="date" id="pue-dob-input" class="input" />
+          </div>
+          <button type="button" class="btn-primary" id="calc-pue-btn">Verificar idade e consultas</button>
+
+          <div class="result-box hidden" id="pue-result">
+            <div class="result-hero">
+              <span class="result-value" id="pue-age-value">—</span>
+              <span class="result-tag" id="pue-window-tag">—</span>
+            </div>
+            <p class="result-note" id="pue-alert"></p>
+            <div class="timeline" id="pue-timeline"></div>
+            <button type="button" class="btn-secondary" id="copy-pue-btn">Copiar resumo para evolução</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 4: Indicadores & Gestão -->
+      <section id="view-indicadores" class="view" aria-label="Guia de indicadores APS e gestão">
+        <div class="view-heading">
+          <h1>Indicadores APS</h1>
+          <p>Regras objetivas de consultório para não perder pontuação no e-SUS.</p>
+        </div>
+
+        <div class="accordion" id="indicators-accordion"></div>
+
+        <!-- Compartilhamento -->
+        <article class="card share-card">
+          <h2 class="card-title">Ajude sua equipe na UBS</h2>
+          <p class="card-sub">Envie o APS Bolso para enfermeiros, médicos, técnicos e ACS no grupo do WhatsApp.</p>
+          <button type="button" class="btn-secondary" id="share-app-btn" style="width:100%;">
+            Compartilhar no WhatsApp
+          </button>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button type="button" class="nav-item active" data-view="view-soap" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+          <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+          <line x1="9" y1="12" x2="15" y2="12"></line>
+          <line x1="9" y1="16" x2="13" y2="16"></line>
+        </svg>
+        <span>SOAP</span>
+      </button>
+
+      <button type="button" class="nav-item" data-view="view-codigos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Códigos</span>
+      </button>
+
+      <button type="button" class="nav-item" data-view="view-calc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+          <line x1="8" y1="6" x2="16" y2="6"></line>
+          <line x1="8" y1="11" x2="10" y2="11"></line>
+          <line x1="14" y1="11" x2="16" y2="11"></line>
+          <line x1="8" y1="15" x2="10" y2="15"></line>
+          <line x1="14" y1="15" x2="16" y2="15"></line>
+        </svg>
+        <span>Calculadoras</span>
+      </button>
+
+      <button type="button" class="nav-item" data-view="view-indicadores">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20V10"></path>
+          <path d="M18 20V4"></path>
+          <path d="M6 20v-6"></path>
+        </svg>
+        <span>Indicadores</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

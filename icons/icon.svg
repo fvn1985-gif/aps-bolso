@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="APS Bolso">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D4F4B"/>
+      <stop offset="100%" stop-color="#072E2B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E58F4E"/>
+      <stop offset="100%" stop-color="#D97736"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="44" y="44" width="424" height="424" rx="88" fill="none" stroke="rgba(246,245,240,0.16)" stroke-width="4"/>
+  <!-- Pocket clipboard shape -->
+  <rect x="132" y="128" width="248" height="278" rx="34" fill="#F6F5F0"/>
+  <rect x="196" y="102" width="120" height="50" rx="18" fill="url(#accent)"/>
+  <circle cx="256" cy="127" r="9" fill="#083532"/>
+  <!-- Refined clinical cross -->
+  <rect x="234" y="196" width="44" height="128" rx="12" fill="#0D4F4B"/>
+  <rect x="192" y="238" width="128" height="44" rx="12" fill="#0D4F4B"/>
+  <!-- Pulse accent dot -->
+  <circle cx="332" cy="348" r="18" fill="#D97736"/>
+  <rect x="176" y="340" width="118" height="16" rx="8" fill="#C9C5B8"/>
+</svg>

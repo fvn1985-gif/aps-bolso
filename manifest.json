@@ -1,0 +1,21 @@
+{
+  "name": "APS Bolso — SOAP, Códigos e Indicadores",
+  "short_name": "APS Bolso",
+  "description": "Evolução SOAP rápida, códigos CIAP-2, CID-10 e SIGTAP, calculadoras e checklist APS no celular. Processamento local — dado clínico não sai do aparelho.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F5F0",
+  "theme_color": "#0D4F4B",
+  "categories": ["medical", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
