@@ -1,4 +1,4 @@
-import { CONFIG, CARE_LINES, APS_CODES, INDICATORS_GUIDE, evaluateClinicalAlerts } from './data/aps-data.js';
+import { CONFIG, CARE_LINES, APS_CODES, INDICATORS_GUIDE, resolveSoapClinicalContext } from './data/aps-data.js';
 import { initTelemetry, trackCareLineOpen, trackSoapGenerated, trackSoapCopied } from './telemetry.js';
 
 const STORAGE_KEYS = {
@@ -14,12 +14,14 @@ const state = {
   codeFilter: 'TODOS',
   searchQuery: '',
   favorites: new Set(),
+  soapStale: false,
   lastDumSummary: '',
   lastImcSummary: '',
   lastPueSummary: ''
 };
 
 let toastTimer = null;
+let deferredInstallPrompt = null;
 
 function parseLocalDate(isoStr) {
   if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
@@ -120,19 +122,23 @@ function getCurrentProfile(line = getCurrentCareLine()) {
 
 function getActiveCodes(line = getCurrentCareLine()) {
   const profile = getCurrentProfile(line);
-  const codes = profile ? [...profile.codes] : [...(line.recommendedCodes || [])];
+  return resolveSoapClinicalContext(line, profile, state.vitalsValues, state.checkedItems).codes;
+}
 
-  if (line.conditionalCodes) {
-    Object.entries(line.conditionalCodes).forEach(([checkId, condCodes]) => {
-      if (state.checkedItems.has(checkId) && Array.isArray(condCodes)) {
-        condCodes.forEach((code) => {
-          if (!codes.includes(code)) codes.push(code);
-        });
-      }
-    });
+function setSoapStale(isStale) {
+  state.soapStale = Boolean(isStale);
+  const banner = document.getElementById('soap-stale-banner');
+  if (!banner) return;
+  const outputCard = document.getElementById('soap-output-card');
+  const visible = outputCard && !outputCard.classList.contains('hidden') && state.soapStale;
+  banner.classList.toggle('hidden', !visible);
+}
+
+function markSoapStale() {
+  const outputCard = document.getElementById('soap-output-card');
+  if (outputCard && !outputCard.classList.contains('hidden')) {
+    setSoapStale(true);
   }
-
-  return codes;
 }
 
 /* Navigation */
@@ -175,6 +181,7 @@ function renderCareCarousel() {
       state.selectedFindings.clear();
       state.vitalsValues = {};
       document.getElementById('soap-output-card').classList.add('hidden');
+      setSoapStale(false);
       renderCareCarousel();
       renderActiveCareLine();
       trackCareLineOpen(line.id);
@@ -219,6 +226,7 @@ function renderProfileSelector(line) {
       state.activeProfileId = profile.id;
       renderProfileSelector(line);
       renderRecommendedCodes(line);
+      markSoapStale();
     });
     wrap.appendChild(btn);
   });
@@ -228,7 +236,8 @@ function renderClinicalAlerts(line = getCurrentCareLine()) {
   const container = document.getElementById('clinical-alerts');
   if (!container) return;
 
-  const alerts = evaluateClinicalAlerts(line.id, state.vitalsValues);
+  const profile = getCurrentProfile(line);
+  const { alerts } = resolveSoapClinicalContext(line, profile, state.vitalsValues, state.checkedItems);
   container.innerHTML = '';
 
   if (alerts.length === 0) {
@@ -270,6 +279,7 @@ function renderChecklist(line) {
       else state.checkedItems.add(item.id);
       renderChecklist(line);
       renderRecommendedCodes(line);
+      markSoapStale();
     });
     list.appendChild(btn);
   });
@@ -312,6 +322,8 @@ function renderVitals(line) {
     box.querySelector('input').addEventListener('input', (e) => {
       state.vitalsValues[field.key] = e.target.value;
       renderClinicalAlerts(line);
+      renderRecommendedCodes(line);
+      markSoapStale();
     });
     grid.appendChild(box);
   });
@@ -330,6 +342,7 @@ function renderQuickFindings(line) {
       if (state.selectedFindings.has(text)) state.selectedFindings.delete(text);
       else state.selectedFindings.add(text);
       btn.classList.toggle('active');
+      markSoapStale();
     });
     wrap.appendChild(btn);
   });
@@ -337,9 +350,11 @@ function renderQuickFindings(line) {
 
 function renderRecommendedCodes(line) {
   const wrap = document.getElementById('recommended-codes');
+  const warningEl = document.getElementById('code-warning');
   wrap.innerHTML = '';
 
-  const codes = getActiveCodes(line);
+  const profile = getCurrentProfile(line);
+  const { codes, codeWarning } = resolveSoapClinicalContext(line, profile, state.vitalsValues, state.checkedItems);
   codes.forEach((codeVal) => {
     const info = APS_CODES.find((c) => c.code === codeVal);
     const sys = info ? info.system : 'CÓD';
@@ -356,6 +371,16 @@ function renderRecommendedCodes(line) {
     });
     wrap.appendChild(btn);
   });
+
+  if (warningEl) {
+    if (codeWarning) {
+      warningEl.textContent = `⚠ ${codeWarning}`;
+      warningEl.classList.remove('hidden');
+    } else {
+      warningEl.textContent = '';
+      warningEl.classList.add('hidden');
+    }
+  }
 }
 
 function buildSoapText() {
@@ -363,7 +388,8 @@ function buildSoapText() {
   const profile = getCurrentProfile(line);
   const complaint = document.getElementById('soap-complaint').value.trim() || line.defaultComplaint;
   const notes = document.getElementById('soap-notes').value.trim();
-  const alerts = evaluateClinicalAlerts(line.id, state.vitalsValues);
+  const ctx = resolveSoapClinicalContext(line, profile, state.vitalsValues, state.checkedItems);
+  const { alerts, codes, assessment, codeWarning } = ctx;
 
   const vitalsLines = line.vitalsFields
     .map((f) => {
@@ -378,7 +404,7 @@ function buildSoapText() {
     .map((item) => item.label);
   const pendingLabels = line.indicatorChecklist
     .filter((item) => !state.checkedItems.has(item.id))
-    .map((item) => item.label);
+    .map((item) => item.pendingLabel || item.label);
 
   const objParts = [];
   if (vitalsLines.length > 0) objParts.push(vitalsLines.join(' | '));
@@ -388,9 +414,8 @@ function buildSoapText() {
     objParts.push(`Verificado/realizado nesta consulta: ${checkedLabels.join('; ')}.`);
   }
 
-  const codesStr = getActiveCodes(line).join(', ');
-  const baseAssessment = profile ? profile.assessment : line.defaultAssessment;
-  const assessParts = [baseAssessment];
+  const codesStr = codes.join(', ');
+  const assessParts = [assessment];
 
   if (alerts.length > 0) {
     assessParts.push('ALERTA CLÍNICO:');
@@ -399,6 +424,9 @@ function buildSoapText() {
     assessParts.push('Sem sinais de alarme identificados nos dados registrados.');
   }
   assessParts.push(`Códigos sugeridos (${profile ? profile.label : line.label}): ${codesStr}.`);
+  if (codeWarning) {
+    assessParts.push(`Nota de codificação: ${codeWarning}`);
+  }
 
   const planParts = [];
   alerts.forEach((a) => {
@@ -437,6 +465,11 @@ function setupSoapActions() {
   const clearBtn = document.getElementById('clear-soap-btn');
   const outputCard = document.getElementById('soap-output-card');
   const outputEl = document.getElementById('soap-output');
+  const complaintEl = document.getElementById('soap-complaint');
+  const notesEl = document.getElementById('soap-notes');
+
+  complaintEl.addEventListener('input', markSoapStale);
+  notesEl.addEventListener('input', markSoapStale);
 
   genBtn.addEventListener('click', async () => {
     const line = getCurrentCareLine();
@@ -444,6 +477,7 @@ function setupSoapActions() {
     const text = buildSoapText();
     outputEl.value = text;
     outputCard.classList.remove('hidden');
+    setSoapStale(false);
     outputCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
     trackSoapGenerated(line.id, profile ? profile.id : '');
     await copyText(text, 'Evolução SOAP copiada!');
@@ -451,7 +485,10 @@ function setupSoapActions() {
 
   copyBtn.addEventListener('click', async () => {
     const line = getCurrentCareLine();
-    const copied = await copyText(outputEl.value.trim(), 'SOAP copiado novamente!');
+    if (state.soapStale) {
+      showToast('Atenção: texto desatualizado — gere novamente após alterações.');
+    }
+    const copied = await copyText(outputEl.value.trim(), state.soapStale ? 'Texto anterior copiado (desatualizado).' : 'SOAP copiado novamente!');
     if (copied) trackSoapCopied(line.id);
   });
 
@@ -461,6 +498,7 @@ function setupSoapActions() {
     state.vitalsValues = {};
     outputEl.value = '';
     outputCard.classList.add('hidden');
+    setSoapStale(false);
     renderActiveCareLine();
     showToast('Formulário limpo.');
   });
@@ -855,7 +893,35 @@ function setupIndicatorsView() {
   });
 }
 
-/* PWA Service Worker */
+/* PWA Service Worker & Install Prompt */
+function setupInstallPrompt() {
+  const installBtn = document.getElementById('install-pwa-btn');
+  if (!installBtn) return;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installBtn.classList.remove('hidden');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installBtn.classList.add('hidden');
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    try {
+      await deferredInstallPrompt.userChoice;
+    } catch {
+      // ignore
+    }
+    deferredInstallPrompt = null;
+    installBtn.classList.add('hidden');
+  });
+}
+
 function registerServiceWorker() {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {
@@ -874,6 +940,7 @@ function init() {
   setupCodesView();
   setupCalculators();
   setupIndicatorsView();
+  setupInstallPrompt();
   initTelemetry();
   trackCareLineOpen(state.activeCareLineId);
   registerServiceWorker();

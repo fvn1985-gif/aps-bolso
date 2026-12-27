@@ -11,7 +11,7 @@
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
-  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -102,6 +102,7 @@
             <span class="card-sub">Toque para copiar</span>
           </div>
           <div class="rec-codes-wrap" id="recommended-codes"></div>
+          <p class="code-warning hidden" id="code-warning" role="status" aria-live="polite"></p>
         </article>
 
         <div>
@@ -116,6 +117,9 @@
           <div class="card-header">
             <h2 class="card-title">Texto pronto para o PEC</h2>
             <span class="card-sub">Editável antes de copiar</span>
+          </div>
+          <div class="stale-banner hidden" id="soap-stale-banner" role="status" aria-live="polite">
+            ⚠ Dados alterados após gerar — toque em <strong>Gerar &amp; Copiar Evolução SOAP</strong> para atualizar o texto.
           </div>
           <textarea id="soap-output" class="textarea soap-textarea" aria-label="Texto SOAP gerado"></textarea>
           <div class="btn-row">
@@ -279,6 +283,30 @@
           <button type="button" class="btn-secondary" id="share-app-btn" style="width:100%;">
             Compartilhar no WhatsApp
           </button>
+        </article>
+
+        <!-- Instalação PWA -->
+        <article class="card info-card">
+          <h2 class="card-title">Instalar no celular (Offline)</h2>
+          <p class="card-sub">Salve na tela inicial para abrir rápido mesmo sem internet na UBS.</p>
+          <button type="button" class="btn-primary hidden" id="install-pwa-btn" style="min-height:44px;font-size:14px;">
+            Instalar APS Bolso
+          </button>
+          <ul class="install-steps">
+            <li><strong>iPhone (Safari):</strong> toque em <em>Compartilhar</em> (quadrado com seta) → <em>Adicionar à Tela de Início</em>.</li>
+            <li><strong>Android (Chrome):</strong> toque no menu <em>⋮</em> → <em>Instalar app</em> ou <em>Adicionar à tela inicial</em>.</li>
+          </ul>
+        </article>
+
+        <!-- Sobre, Fontes e Transparência -->
+        <article class="card info-card">
+          <h2 class="card-title">Sobre, Fontes &amp; Transparência</h2>
+          <p class="meta-line"><strong>Versão:</strong> APS Bolso v1.2 • Atualizado em 27/12/2026</p>
+          <p class="meta-line"><strong>Fontes de referência:</strong> Cadernos de Atenção Básica (Ministério da Saúde), SIGTAP/DATASUS, CIAP-2 e CID-10. Ferramenta de apoio — não substitui julgamento clínico nem protocolo municipal.</p>
+          <p class="meta-line"><strong>Privacidade e medição:</strong> processamento local (nenhum dado clínico sai do aparelho). Medição de uso estritamente anônima (aberturas, linha de cuidado, geração de SOAP e instalação PWA), sem texto clínico, sinais vitais ou identificadores de paciente.</p>
+          <a class="btn-secondary" href="https://github.com/fvn1985-gif/aps-bolso/issues/new" target="_blank" rel="noopener noreferrer" style="width:100%;">
+            Reportar erro ou sugerir melhoria
+          </a>
         </article>
       </section>
     </main>

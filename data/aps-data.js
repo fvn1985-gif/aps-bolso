@@ -60,11 +60,11 @@ export const CARE_LINES = [
       'Agendado retorno de pré-natal'
     ],
     indicatorChecklist: [
-      { id: 'pn_cap', label: 'Captação até 12 semanas', hint: 'Registrar DUM e IG no PEC' },
-      { id: 'pn_pa', label: 'PA, peso e altura uterina aferidos', hint: 'Lançar em Medições do PEC' },
-      { id: 'pn_tr', label: 'Testes rápidos (Sífilis, HIV, Hep B/C)', hint: 'Registrar resultado e SIGTAP' },
-      { id: 'pn_odonto', label: 'Encaminhamento odontológico feito', hint: 'Fortalece o cuidado compartilhado' },
-      { id: 'pn_vac', label: 'Situação vacinal (dTpa, Hep B, Influenza)', hint: 'Conferir a partir da 20ª semana' }
+      { id: 'pn_cap', label: 'Captação até 12 semanas', pendingLabel: 'Verificar captação precoce e registrar DUM/IG no PEC', hint: 'Registrar DUM e IG no PEC' },
+      { id: 'pn_pa', label: 'PA, peso e altura uterina aferidos', pendingLabel: 'Aferir e registrar PA, peso e altura uterina', hint: 'Lançar em Medições do PEC' },
+      { id: 'pn_tr', label: 'Testes rápidos (Sífilis, HIV, Hep B/C)', pendingLabel: 'Ofertar/conferir testes rápidos (Sífilis, HIV, Hep B/C)', hint: 'Registrar resultado e SIGTAP' },
+      { id: 'pn_odonto', label: 'Encaminhamento odontológico feito', pendingLabel: 'Avaliar/realizar encaminhamento odontológico', hint: 'Fortalece o cuidado compartilhado' },
+      { id: 'pn_vac', label: 'Situação vacinal (dTpa, Hep B, Influenza)', pendingLabel: 'Conferir situação vacinal (dTpa, Hep B, Influenza)', hint: 'Conferir a partir da 20ª semana' }
     ],
     recommendedCodes: ['W78', 'Z34.0', '03.01.01.011-0']
   },
@@ -108,11 +108,11 @@ export const CARE_LINES = [
       'Agendado retorno de puericultura'
     ],
     indicatorChecklist: [
-      { id: 'pue_30d', label: '1ª consulta presencial até 30 dias', hint: 'Obrigatória na janela < 30 dias' },
-      { id: 'pue_antro', label: 'Peso, estatura e perímetro cefálico', hint: 'Registrar no campo Antropometria' },
-      { id: 'pue_vac', label: 'Caderneta de vacinação conferida', hint: 'Registrar doses em atraso se houver' },
-      { id: 'pue_marcos', label: 'Marcos do desenvolvimento avaliados', hint: 'Anotar na Caderneta da Criança' },
-      { id: 'pue_ret', label: 'Próximo retorno agendado', hint: 'Manter mínimo de 9 consultas até 24m' }
+      { id: 'pue_30d', label: '1ª consulta presencial até 30 dias', pendingLabel: 'Verificar realização da 1ª consulta presencial até 30 dias', hint: 'Obrigatória na janela < 30 dias' },
+      { id: 'pue_antro', label: 'Peso, estatura e perímetro cefálico', pendingLabel: 'Aferir e registrar peso, estatura e perímetro cefálico', hint: 'Registrar no campo Antropometria' },
+      { id: 'pue_vac', label: 'Caderneta de vacinação conferida', pendingLabel: 'Conferir caderneta de vacinação', hint: 'Registrar doses em atraso se houver' },
+      { id: 'pue_marcos', label: 'Marcos do desenvolvimento avaliados', pendingLabel: 'Avaliar marcos do desenvolvimento na Caderneta', hint: 'Anotar na Caderneta da Criança' },
+      { id: 'pue_ret', label: 'Próximo retorno agendado', pendingLabel: 'Agendar próximo retorno de puericultura', hint: 'Manter mínimo de 9 consultas até 24m' }
     ],
     recommendedCodes: ['A98', 'Z00.1', '03.01.01.003-0', '01.01.04.002-4']
   },
@@ -156,11 +156,11 @@ export const CARE_LINES = [
       'Agendado retorno semestral'
     ],
     indicatorChecklist: [
-      { id: 'has_pa', label: 'PA aferida e registrada no PEC', hint: 'Lançar valor numérico em Medições' },
-      { id: 'has_antro', label: 'Peso e altura atualizados', hint: 'Permite cálculo automático de IMC' },
-      { id: 'has_cons', label: 'Consulta médica/enfermagem no semestre', hint: 'Garante vínculo e continuidade' },
-      { id: 'has_adesao', label: 'Adesão medicamentosa checada', hint: 'Verificar uso regular da prescrição' },
-      { id: 'has_vd', label: 'Visitas ACS e educação em saúde', hint: 'Apoia o controle pressórico' }
+      { id: 'has_pa', label: 'PA aferida e registrada no PEC', pendingLabel: 'Aferir e registrar PA no PEC', hint: 'Lançar valor numérico em Medições' },
+      { id: 'has_antro', label: 'Peso e altura atualizados', pendingLabel: 'Atualizar peso e altura', hint: 'Permite cálculo automático de IMC' },
+      { id: 'has_cons', label: 'Consulta médica/enfermagem no semestre', pendingLabel: 'Garantir consulta médica/enfermagem no semestre', hint: 'Garante vínculo e continuidade' },
+      { id: 'has_adesao', label: 'Adesão medicamentosa checada', pendingLabel: 'Checar adesão medicamentosa', hint: 'Verificar uso regular da prescrição' },
+      { id: 'has_vd', label: 'Visitas ACS e educação em saúde', pendingLabel: 'Reforçar visita do ACS e educação em saúde', hint: 'Apoia o controle pressórico' }
     ],
     recommendedCodes: ['K86', 'I10', '03.01.01.003-0', '03.01.10.003-9']
   },
@@ -203,11 +203,11 @@ export const CARE_LINES = [
       'Agendado retorno no semestre'
     ],
     indicatorChecklist: [
-      { id: 'dm_hba1c', label: 'HbA1c solicitada/avaliada no semestre', hint: 'Não esquecer de lançar o resultado' },
-      { id: 'dm_pa', label: 'PA aferida e lançada no PEC', hint: 'Meta geral < 130/80 mmHg' },
-      { id: 'dm_pes', label: 'Exame físico dos pés realizado', hint: 'Inspeção + sensibilidade/pulsos' },
-      { id: 'dm_antro', label: 'Peso e altura atualizados', hint: 'Apoia meta nutricional e risco CV' },
-      { id: 'dm_adesao', label: 'Adesão e hipoglicemias revisadas', hint: 'Ajustar plano se houver alertas' }
+      { id: 'dm_hba1c', label: 'HbA1c solicitada/avaliada no semestre', pendingLabel: 'Solicitar/avaliar HbA1c no semestre', hint: 'Não esquecer de lançar o resultado' },
+      { id: 'dm_pa', label: 'PA aferida e lançada no PEC', pendingLabel: 'Aferir e registrar PA no PEC', hint: 'Meta geral < 130/80 mmHg' },
+      { id: 'dm_pes', label: 'Exame físico dos pés realizado', pendingLabel: 'Realizar exame físico dos pés', hint: 'Inspeção + sensibilidade/pulsos' },
+      { id: 'dm_antro', label: 'Peso e altura atualizados', pendingLabel: 'Atualizar peso e altura', hint: 'Apoia meta nutricional e risco CV' },
+      { id: 'dm_adesao', label: 'Adesão e hipoglicemias revisadas', pendingLabel: 'Revisar adesão e episódios de hipoglicemia', hint: 'Ajustar plano se houver alertas' }
     ],
     recommendedCodes: ['T90', 'E11', '02.02.01.050-3', '02.14.01.001-5']
   },
@@ -249,11 +249,11 @@ export const CARE_LINES = [
       'Testes rápidos ofertados'
     ],
     indicatorChecklist: [
-      { id: 'prev_faixa', label: 'Faixa etária alvo (25 a 64 anos)', hint: 'Conferir periodicidade no PEC' },
-      { id: 'prev_sigtap', label: 'SIGTAP de coleta lançado', hint: '02.01.02.003-3 obrigatório' },
-      { id: 'prev_ciap', label: 'CIAP-2 / CID-10 de rastreamento', hint: 'Z12.4 (rotina) ou X86 (alterada)' },
-      { id: 'prev_ret', label: 'Data prevista para resultado informada', hint: 'Registrar no plano de cuidado' },
-      { id: 'prev_mama', label: 'Saúde das mamas / vacina HPV checadas', hint: 'Conforme idade da usuária' }
+      { id: 'prev_faixa', label: 'Faixa etária alvo (25 a 64 anos)', pendingLabel: 'Conferir periodicidade do rastreamento (25 a 64 anos)', hint: 'Conferir periodicidade no PEC' },
+      { id: 'prev_sigtap', label: 'SIGTAP de coleta lançado', pendingLabel: 'Lançar SIGTAP de coleta (02.01.02.003-3)', hint: '02.01.02.003-3 obrigatório' },
+      { id: 'prev_ciap', label: 'CIAP-2 / CID-10 de rastreamento', pendingLabel: 'Lançar CIAP-2/CID-10 de rastreamento', hint: 'Z12.4 (rotina) ou X86 (alterada)' },
+      { id: 'prev_ret', label: 'Data prevista para resultado informada', pendingLabel: 'Informar data prevista para retirada do resultado', hint: 'Registrar no plano de cuidado' },
+      { id: 'prev_mama', label: 'Saúde das mamas / vacina HPV checadas', pendingLabel: 'Checar saúde das mamas e vacina HPV conforme idade', hint: 'Conforme idade da usuária' }
     ],
     recommendedCodes: ['Z12.4', '02.01.02.003-3']
   },
@@ -319,10 +319,10 @@ export const CARE_LINES = [
       'Fornecido atestado/declaração de comparecimento'
     ],
     indicatorChecklist: [
-      { id: 'dem_ssvv', label: 'Sinais vitais completos registrados', hint: 'PA, FC, Temp e SpO2 no PEC' },
-      { id: 'dem_alarme', label: 'Sinais de alarme pesquisados', hint: 'Documentar negativas pertinentes' },
-      { id: 'dem_ciap', label: 'CIAP-2/CID-10 coerente com queixa', hint: 'Evitar códigos genéricos sem motivo' },
-      { id: 'dem_plano', label: 'Conduta e retorno orientados', hint: 'Clareza protege usuário e equipe' }
+      { id: 'dem_ssvv', label: 'Sinais vitais completos registrados', pendingLabel: 'Registrar sinais vitais completos no PEC', hint: 'PA, FC, Temp e SpO2 no PEC' },
+      { id: 'dem_alarme', label: 'Sinais de alarme pesquisados', pendingLabel: 'Pesquisar e documentar sinais de alarme', hint: 'Documentar negativas pertinentes' },
+      { id: 'dem_ciap', label: 'CIAP-2/CID-10 coerente com queixa', pendingLabel: 'Selecionar CIAP-2/CID-10 coerente com a queixa', hint: 'Evitar códigos genéricos sem motivo' },
+      { id: 'dem_plano', label: 'Conduta e retorno orientados', pendingLabel: 'Orientar conduta e sinais de retorno', hint: 'Clareza protege usuário e equipe' }
     ],
     recommendedCodes: ['R74', 'J00']
   }
@@ -373,6 +373,7 @@ export function evaluateClinicalAlerts(careLineId, vitalsValues = {}) {
       const max = Math.round(igRaw + 2);
       if (auCm > igRaw + 3) {
         alerts.push({
+          id: 'prenatal_au_ig',
           severity: 'danger',
           title: `AU × IG incompatível (${auCm} cm para ${igWeeks} sem)`,
           message: `AU (${auCm} cm) acima do esperado para IG de ${igWeeks} sem (esperado ~${min}–${max} cm). Revisar medida/IG e investigar polidrâmnio, gemelaridade, macrossomia ou diabetes gestacional.`,
@@ -380,6 +381,7 @@ export function evaluateClinicalAlerts(careLineId, vitalsValues = {}) {
         });
       } else if (auCm < igRaw - 3) {
         alerts.push({
+          id: 'prenatal_au_ig',
           severity: 'danger',
           title: `AU × IG incompatível (${auCm} cm para ${igWeeks} sem)`,
           message: `AU (${auCm} cm) abaixo do esperado para IG de ${igWeeks} sem (esperado ~${min}–${max} cm). Revisar medida/IG e investigar restrição de crescimento intrauterino (RCIU) ou oligodrâmnio.`,
@@ -392,6 +394,7 @@ export function evaluateClinicalAlerts(careLineId, vitalsValues = {}) {
     const bcf = parseDecimal(vitalsValues.bcf);
     if (Number.isFinite(bcf) && bcf > 0 && (bcf < 110 || bcf > 160)) {
       alerts.push({
+        id: 'prenatal_bcf',
         severity: 'danger',
         title: `BCF alterado (${bcf} bpm)`,
         message: 'BCF fora da faixa de normalidade (110–160 bpm) — reavaliar imediatamente e considerar referência obstétrica.',
@@ -405,6 +408,7 @@ export function evaluateClinicalAlerts(careLineId, vitalsValues = {}) {
   if (pa && (pa.sys >= 140 || pa.dia >= 90)) {
     if (careLineId === 'prenatal') {
       alerts.push({
+        id: 'prenatal_pa',
         severity: 'danger',
         title: `PA elevada na gestação (${pa.sys}/${pa.dia} mmHg)`,
         message: `PA elevada (${pa.sys}/${pa.dia} mmHg) na gestação — repetir aferição após repouso (15–30 min) e checar sintomas (cefaleia, escotomas, epigastralgia, edema) antes de definir conduta.`,
@@ -412,6 +416,7 @@ export function evaluateClinicalAlerts(careLineId, vitalsValues = {}) {
       });
     } else {
       alerts.push({
+        id: 'pa',
         severity: 'warn',
         title: `PA elevada (${pa.sys}/${pa.dia} mmHg)`,
         message: `PA elevada (${pa.sys}/${pa.dia} mmHg) — confirmar em repouso e avaliar ajuste terapêutico / sinais de alarme.`,
@@ -424,6 +429,7 @@ export function evaluateClinicalAlerts(careLineId, vitalsValues = {}) {
   const temp = parseDecimal(vitalsValues.temp);
   if (Number.isFinite(temp) && temp >= 37.8) {
     alerts.push({
+      id: 'temp',
       severity: 'warn',
       title: `Febre (${String(temp).replace('.', ',')} °C)`,
       message: `Febre registrada (${temp} °C) — investigar foco infeccioso e sinais de gravidade.`,
@@ -436,6 +442,7 @@ export function evaluateClinicalAlerts(careLineId, vitalsValues = {}) {
   if (Number.isFinite(spo2) && spo2 > 0 && spo2 < 95) {
     if (spo2 < 90) {
       alerts.push({
+        id: 'spo2',
         severity: 'danger',
         title: `SpO2 crítica (${spo2}%)`,
         message: `Saturação crítica (SpO2 ${spo2}%) — correlacionar com clínica/esforço respiratório; avaliar oxigenoterapia e urgência imediatamente.`,
@@ -443,6 +450,7 @@ export function evaluateClinicalAlerts(careLineId, vitalsValues = {}) {
       });
     } else {
       alerts.push({
+        id: 'spo2',
         severity: 'warn',
         title: `SpO2 abaixo de 95% (${spo2}%)`,
         message: `SpO2 de ${spo2}% — avaliar contexto clínico (ex.: DPOC/doença pulmonar crônica com basal reduzido vs. queda aguda), esforço respiratório e sinais de gravidade antes de definir conduta.`,
@@ -456,6 +464,7 @@ export function evaluateClinicalAlerts(careLineId, vitalsValues = {}) {
   if (Number.isFinite(hgt) && hgt > 0) {
     if (hgt < 70) {
       alerts.push({
+        id: 'hgt',
         severity: 'danger',
         title: `HGT baixo (${hgt} mg/dL)`,
         message: `HGT < 70 mg/dL (${hgt} mg/dL) — avaliar contexto (jejum, uso de insulina/sulfonilureia e presença de sintomas) e corrigir hipoglicemia conforme protocolo.`,
@@ -463,6 +472,7 @@ export function evaluateClinicalAlerts(careLineId, vitalsValues = {}) {
       });
     } else if (hgt >= 250) {
       alerts.push({
+        id: 'hgt',
         severity: 'danger',
         title: `HGT muito elevado (${hgt} mg/dL)`,
         message: `HGT de ${hgt} mg/dL — avaliar contexto (jejum vs. pós-prandial), sintomas de descompensação (poliúria, polidipsia, náuseas, hálito cetônico) e risco de cetoacidose/estado hiperosmolar.`,
@@ -470,6 +480,7 @@ export function evaluateClinicalAlerts(careLineId, vitalsValues = {}) {
       });
     } else if (hgt >= 200) {
       alerts.push({
+        id: 'hgt',
         severity: 'warn',
         title: `HGT elevado (${hgt} mg/dL)`,
         message: `HGT de ${hgt} mg/dL — correlacionar com contexto (jejum vs. pós-prandial recente), sintomas e adesão terapêutica antes de ajustar conduta.`,
@@ -479,6 +490,46 @@ export function evaluateClinicalAlerts(careLineId, vitalsValues = {}) {
   }
 
   return alerts;
+}
+
+export function resolveSoapClinicalContext(line, profile, vitalsValues = {}, checkedItems = new Set()) {
+  const alerts = evaluateClinicalAlerts(line.id, vitalsValues);
+  let codes = profile ? [...profile.codes] : [...(line.recommendedCodes || [])];
+
+  if (line.conditionalCodes) {
+    Object.entries(line.conditionalCodes).forEach(([checkId, condCodes]) => {
+      if (checkedItems.has(checkId) && Array.isArray(condCodes)) {
+        condCodes.forEach((code) => {
+          if (!codes.includes(code)) codes.push(code);
+        });
+      }
+    });
+  }
+
+  let assessment = profile ? profile.assessment : line.defaultAssessment;
+  let codeWarning = '';
+
+  const hasPrenatalDanger =
+    line.id === 'prenatal' && alerts.some((a) => a.severity === 'danger');
+  const isNormalPrenatalProfile =
+    profile && (profile.id === 'primigesta' || profile.id === 'multigesta');
+
+  if (hasPrenatalDanger && isNormalPrenatalProfile) {
+    codes = codes.filter((c) => c !== 'Z34.0' && c !== 'Z34.8');
+    assessment =
+      'Gestação em acompanhamento na APS — reavaliar classificação de risco gestacional diante dos alertas clínicos registrados.';
+
+    const hasPaAlert = alerts.some((a) => a.id === 'prenatal_pa');
+    if (hasPaAlert) {
+      codeWarning =
+        'Alerta de PA elevada na gestação: Z34.0/Z34.8 (gestação normal) omitido. Se PA ≥ 140/90 persistir após repouso, considerar reclassificação de risco (W84) e CID-10 de hipertensão na gestação (ex.: O13 / O14.9 conforme avaliação).';
+    } else {
+      codeWarning =
+        'Alerta obstétrico ativo: Z34.0/Z34.8 (gestação normal) omitido até reavaliação clínica; considerar W84 / Z35.9 se confirmado risco gestacional.';
+    }
+  }
+
+  return { alerts, codes, assessment, codeWarning };
 }
 
 export const APS_CODES = [

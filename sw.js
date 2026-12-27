@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aps-bolso-v2';
+const CACHE_NAME = 'aps-bolso-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,10 @@ const ASSETS = [
   './telemetry.js',
   './data/aps-data.js',
   './manifest.json',
-  './icons/icon.svg'
+  './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
